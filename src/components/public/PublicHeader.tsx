@@ -13,7 +13,7 @@ export function PublicHeader() {
           className={open ? "expanded" : ""}
           aria-label="Main navigation"
         >
-          <a href="#platform" onClick={() => setOpen(false)}>
+          <a href="#dashboard-preview" onClick={() => setOpen(false)}>
             The platform
           </a>
           <a href="#workflow" onClick={() => setOpen(false)}>

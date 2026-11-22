@@ -1,8 +1,8 @@
-<<<<<<< HEAD
 import { readFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { pool, transaction } from "./database.js";
+
 export async function migrate() {
   await transaction(async (db) => {
     await db.query("SELECT pg_advisory_xact_lock(716529)");
@@ -39,6 +39,7 @@ export async function migrate() {
     }
   });
 }
+
 if (
   process.argv[1]?.endsWith("migrate.ts") ||
   process.argv[1]?.endsWith("migrate.js")
@@ -46,25 +47,8 @@ if (
   migrate()
     .then(() => pool.end())
     .catch((error) => {
-      console.error(error);
+      console.error("Database migration failed:", error);
       process.exitCode = 1;
       return pool.end();
     });
-=======
-import { readFile } from "node:fs/promises";
-import { pool } from "./db.js";
-
-try {
-  const migration = await readFile(
-    new URL("../sql/001_create_incidents.sql", import.meta.url),
-    "utf8",
-  );
-  await pool.query(migration);
-  console.log("Database migrations completed successfully");
-} catch (error) {
-  console.error("Database migration failed:", error);
-  process.exitCode = 1;
-} finally {
-  await pool.end();
->>>>>>> origin/main
 }

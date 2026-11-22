@@ -44,7 +44,23 @@ interface Summary {
 type Workspace = ReturnType<typeof useWorkspace>;
 function useWorkspace(key: string) {
   const [params, setParams] = useSearchParams();
-  const list = useApi<PageResult>(`/${key}?${params}`);
+  const listRequest = useApi<PageResult>(`/${key}?${params}`);
+  const response = listRequest.data;
+  const invalidList =
+    response &&
+    (!Array.isArray(response.data) ||
+      !response.meta ||
+      !Number.isFinite(response.meta.total) ||
+      !Number.isFinite(response.meta.pageSize) ||
+      response.meta.pageSize <= 0);
+  const list = invalidList
+    ? {
+        ...listRequest,
+        data: undefined,
+        error:
+          "Records could not be loaded. Try refreshing or contact your administrator.",
+      }
+    : listRequest;
   const summary = useApi<Summary>(`/${key}/summary`);
   const references = useApi<{ data: RecordData[] }>("/reference-data");
   const { user } = useAuth();

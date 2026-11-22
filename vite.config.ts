@@ -5,9 +5,8 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [react()],
   server: {
-<<<<<<< HEAD:vite.config.ts
-    host: "127.0.0.1",
-    port: 5173,
+    host: process.env.VITE_HOST ?? "127.0.0.1",
+    port: Number(process.env.VITE_PORT) || 5173,
     strictPort: true,
     proxy: {
       "/api": {
@@ -17,14 +16,8 @@ export default defineConfig({
       },
     },
   },
-});
-=======
-    host: '0.0.0.0',
-    port: 4173,
-  },
   preview: {
-    host: '0.0.0.0',
+    host: "0.0.0.0",
     port: 4173,
   },
-})
->>>>>>> origin/main:frontend/vite.config.ts
+});

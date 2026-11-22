@@ -1,5 +1,19 @@
 # Implementation and verification log
 
+## Sign-in recovery and frontend consolidation — 2026-11-22
+
+The local sign-in failure was caused by the configured PostgreSQL server on loopback port 55432 being stopped. `npm run dev:full` now checks database readiness, starts the project-local database when needed, runs its migrations and idempotent administrator provisioning, and starts the API and Vite together. External database configuration is preserved. The CSRF endpoint waits for its session to save, and database outages return an actionable 503 response. The retained legacy incident router no longer shadows authenticated operational lists, summaries, or permissions.
+
+The frontend files, configuration, and dependency lockfile are consolidated at the repository root. Typography and responsive alignment improvements cover the public, authentication, dashboard, and management screens. Docker and Compose commands use the same root tooling.
+
+- `npm test`: **69 tests passed**, including eight new HTTP regression tests.
+- `npm run test:integration`: **31 checks passed** against an isolated PostgreSQL database.
+- A clean scratch `npm ci` passed; native Argon2 hash/verify and esbuild execution passed with the installed dependencies.
+- Local stored-administrator sign-in and authenticated session checks returned **200**. Browser verification reached the dashboard and loaded Incidents with no error messages. Existing account credentials were retained.
+- Cold startup with PostgreSQL, API, and frontend stopped succeeded using **only `npm run dev:full`**.
+- Typecheck and frontend/API builds passed during this change. Lint passed with one existing `react/set-state-in-effect` warning in the classic login network illustration.
+- Compose configuration validated. Docker Desktop's engine is unavailable, so no successful container runtime check is claimed. The complete automated browser suite was not rerun in this session.
+
 ## Authentication cooldown fix — 2026-11-12
 
 The original single 15-request/15-minute authentication limiter counted successful requests and was shared by login, invitation activation, and password changes. Repeated legitimate verification logins could therefore lock out the local administrator. Each operation now has its own limiter with the same threshold and window, counting unsuccessful requests. Rate-limit protection, credential checks, CSRF, cookie security, and production origin restrictions remain enabled. HTTP 429 responses include the actual retry delay; the login page shows a countdown, preserves form entries, and prevents repeat submissions during the cooldown.

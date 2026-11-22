@@ -4,14 +4,12 @@ React + strict TypeScript + Vite frontend, Express/TypeScript REST API, and Post
 
 ```sh
 npm ci
-npm run dev:database
-# In another terminal:
-npm run db:migrate
-npm run db:provision-dev
 npm run dev:full
 ```
 
-Open **http://127.0.0.1:5173/**. Development administrator credentials are stored in ignored `.local-db/administrator.txt`. Invite operational users through User management. No operational mock records are seeded. Keep the database terminal running.
+Run these commands from the repository root using Node.js 24. The frontend source, Vite configuration, and shared dependency lockfile are at the root; no separate `frontend/` installation is needed.
+
+Open **http://127.0.0.1:5173/**. For the local development database, `dev:full` starts PostgreSQL when needed, applies migrations, provisions the development administrator if missing, and then starts the API and frontend together. Development administrator credentials are stored in ignored `.local-db/administrator.txt`. Existing external database configuration is preserved; follow the [setup guide](docs/DEPLOYMENT.md) for migrations and administrator setup against that database. Invite operational users through User management. No operational mock records are seeded. Keep the development command running while using the app.
 
 - [Local setup, Docker and cloud deployment](docs/DEPLOYMENT.md)
 - [REST API](docs/API.md)

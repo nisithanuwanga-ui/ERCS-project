@@ -15,8 +15,12 @@ export function hashToken(token: string) {
 const loginLimiter = createAuthRateLimiter("login");
 const activationLimiter = createAuthRateLimiter("activation");
 const passwordChangeLimiter = createAuthRateLimiter("password change");
-authRouter.get("/csrf", (req, res) => {
+authRouter.get("/csrf", async (req, res) => {
   req.session.csrf ??= randomBytes(32).toString("hex");
+  // Return a usable token only after its session has been persisted.
+  await new Promise<void>((resolve, reject) =>
+    req.session.save((error) => (error ? reject(error) : resolve())),
+  );
   res.json({ data: { token: req.session.csrf } });
 });
 authRouter.post("/login", loginLimiter, async (req, res) => {

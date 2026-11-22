@@ -1,26 +1,12 @@
-# Build stage
-FROM node:20-alpine AS builder
-
+# Frontend image; the API is provided by the `api` service in compose.yaml.
+FROM node:24-bookworm-slim AS build
 WORKDIR /app
-
-# Copy package files and install dependencies
-COPY package.json package-lock.json* ./
-RUN npm install
-
-# Copy the rest of the application code
+COPY package.json package-lock.json ./
+RUN npm ci
 COPY . .
-
-# Build the Vite React application
 RUN npm run build
-
-# Production stage
-FROM nginx:alpine
-
-# Copy the built assets from the builder stage to Nginx
-COPY --from=builder /app/dist /usr/share/nginx/html
-
-# Expose port 80 to the outside world
+FROM nginx:stable-alpine
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
-
-# Start Nginx server
-CMD ["nginx", "-g", "daemon off;"]
+HEALTHCHECK --interval=30s --timeout=3s CMD wget -q -O /dev/null http://127.0.0.1/ || exit 1

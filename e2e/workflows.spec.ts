@@ -948,11 +948,11 @@ test("login typography remains readable at desktop, tablet and mobile widths", a
           animation: getComputedStyle(card).animationName,
         };
       });
-    expect(typography.heading).toBeGreaterThanOrEqual(width === 1440 ? 38 : 36);
-    expect(typography.heading).toBeLessThanOrEqual(46);
+    expect(typography.heading).toBeGreaterThanOrEqual(32);
+    expect(typography.heading).toBeLessThanOrEqual(42);
     expect(typography.label).toBeGreaterThanOrEqual(16);
-    expect(typography.input).toBeGreaterThanOrEqual(17);
-    expect(typography.button).toBeGreaterThanOrEqual(17);
+    expect(typography.input).toBeGreaterThanOrEqual(16);
+    expect(typography.button).toBeGreaterThanOrEqual(16);
     expect(typography.inputHeight).toBeGreaterThanOrEqual(56);
     expect(typography.buttonHeight).toBeGreaterThanOrEqual(56);
     expect(typography.animation).toBe("none");

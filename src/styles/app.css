@@ -20,14 +20,18 @@
   background: #f1f5f9;
   font-synthesis: none;
   font-weight: 400;
+  font-size: 100%;
+  line-height: 1.5;
 
   /* Typography scale */
-  --font-hero: clamp(3.5rem, 5.5vw, 4.75rem);
-  --font-h1: clamp(2.25rem, 3.8vw, 3rem);
-  --font-h2: clamp(1.85rem, 2.8vw, 2.4rem);
+  --font-hero: clamp(2.125rem, 4.5vw, 4rem);
+  --font-h1: clamp(1.75rem, 2.5vw, 2.25rem);
+  --font-h2: clamp(1.75rem, 3vw, 2.75rem);
   --font-h3: clamp(1.375rem, 1.8vw, 1.75rem);
   --font-lead: clamp(1.125rem, 1.25vw, 1.25rem);
-  --font-body: clamp(1.0625rem, 1.1vw, 1.1875rem);
+  --font-body: 1rem;
+  --font-label: 0.875rem;
+  --font-meta: 0.8125rem;
 
   /* Color system */
   --blue: #2563eb;
@@ -50,7 +54,8 @@
 }
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: 0;
+  font-size: var(--font-body);
 }
 button,
 input,
@@ -87,10 +92,13 @@ h4 {
   font-family: "Manrope", system-ui, sans-serif;
   color: var(--navy);
   margin: 0;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  font-weight: 750;
+  text-wrap: balance;
 }
 p {
-  line-height: 1.75;
+  line-height: 1.65;
 }
 button:focus-visible,
 a:focus-visible,
@@ -111,10 +119,13 @@ svg {
   color: var(--navy);
   font-family: "Manrope", sans-serif;
   font-weight: 800;
-  font-size: 24px;
+  font-size: 1.5rem;
   letter-spacing: -0.04em;
+  line-height: 1.2;
+  flex-shrink: 0;
 }
 .brand-mark {
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   width: 43px;
@@ -127,7 +138,7 @@ svg {
 .brand small {
   display: block;
   font-family: "DM Sans", sans-serif;
-  font-size: 13px;
+  font-size: 0.8125rem;
   letter-spacing: 0.02em;
   color: #64748b;
   font-weight: 500;
@@ -144,7 +155,10 @@ svg {
   justify-content: center;
   gap: 10px;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 1rem;
+  min-height: 44px;
+  line-height: 1.4;
+  text-align: center;
   box-shadow: 0 4px 12px #2563eb18;
   transition:
     transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
@@ -177,17 +191,19 @@ svg {
   align-items: center;
   gap: 8px;
   color: var(--blue);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
-  transition: color 0.15s, gap 0.2s;
+  transition:
+    color 0.15s,
+    gap 0.2s;
 }
 .text-link:hover {
   color: #1d4ed8;
   gap: 11px;
 }
 .eyebrow {
-  font-size: 13px;
-  letter-spacing: 0.14em;
+  font-size: var(--font-label);
+  letter-spacing: 0.08em;
   font-weight: 700;
   text-transform: uppercase;
   color: var(--teal);
@@ -222,7 +238,7 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #0f766e;
   background: #e7f3f1;
@@ -239,7 +255,7 @@ label {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: #334155;
 }
@@ -251,10 +267,12 @@ select {
   border: 1px solid #d8e1eb;
   border-radius: 9px;
   padding: 12px 14px;
-  font-size: 16px;
+  font-size: 1rem;
   color: #334155;
   min-height: 46px;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 input::placeholder {
   color: #94a3b8;
@@ -290,7 +308,7 @@ textarea {
   flex-direction: row;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: var(--font-label);
   font-weight: 400;
 }
 .checkbox input {
@@ -299,7 +317,8 @@ textarea {
   accent-color: var(--blue);
 }
 .form-stack small {
-  font-size: 10px;
+  font-size: var(--font-meta);
+  line-height: 1.5;
   color: #64748b;
 }
 .back-link {
@@ -307,7 +326,7 @@ textarea {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: var(--font-label);
   color: #64748b;
 }
 .auth-switch a {
@@ -321,7 +340,7 @@ textarea {
   background: #eef3f7;
   border: 1px solid #e2e8f0;
   border-radius: 9px;
-  font-size: 10px;
+  font-size: var(--font-label);
   line-height: 1.7;
   color: #64748b;
 }
@@ -337,7 +356,7 @@ textarea {
   color: #b91c1c;
   border: 1px solid #fecaca;
   border-radius: 9px;
-  font-size: 12px;
+  font-size: var(--font-label);
   line-height: 1.6;
   margin: 15px 0;
 }
@@ -356,18 +375,18 @@ textarea {
   text-align: center;
 }
 .error-code {
-  font-size: 100px;
+  font-size: 6.25rem;
   font-weight: 800;
   letter-spacing: -0.08em;
   color: #b6cbf8;
   margin-top: 40px;
 }
 .error-page h1 {
-  font-size: 32px;
+  font-size: 2rem;
 }
 .error-page p {
   max-width: 420px;
-  font-size: 14px;
+  font-size: 0.875rem;
   margin-bottom: 25px;
 }
 .badge {
@@ -377,7 +396,8 @@ textarea {
   padding: 4px 8px;
   background: #f1f5f9;
   color: #64748b;
-  font-size: 10px;
+  font-size: var(--font-meta);
+  line-height: 1.4;
   font-weight: 600;
   white-space: nowrap;
   text-transform: capitalize;
@@ -426,10 +446,10 @@ textarea {
   margin-bottom: 15px;
 }
 .empty h3 {
-  font-size: 16px;
+  font-size: 1.125rem;
 }
 .empty p {
-  font-size: 12px;
+  font-size: 1rem;
   color: #64748b;
   max-width: 380px;
   margin: 10px auto;
@@ -448,13 +468,15 @@ textarea {
   justify-content: space-between;
   gap: 20px;
   margin-bottom: 27px;
+  flex-wrap: wrap;
+  align-items: flex-start;
 }
 .page-heading h1 {
-  font-size: 28px;
+  font-size: var(--font-h1);
   margin-top: 8px;
 }
 .page-heading p {
-  font-size: 12px;
+  font-size: 1rem;
   color: #64748b;
   margin: 8px 0 0;
 }
@@ -479,20 +501,20 @@ textarea {
 }
 @media (max-width: 720px) {
   .brand {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
   .page-heading {
     align-items: flex-start;
   }
   .page-heading h1 {
-    font-size: 23px;
+    font-size: var(--font-h1);
   }
   .page-heading .button {
-    font-size: 11px;
-    padding: 10px;
+    font-size: var(--font-label);
+    padding: 10px 14px;
   }
   .error-code {
-    font-size: 80px;
+    font-size: 5rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

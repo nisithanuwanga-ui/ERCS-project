@@ -124,12 +124,12 @@ export function ShortagesPage() {
                     <CartesianGrid strokeDasharray="3 5" vertical={false} />
                     <XAxis
                       dataKey="name"
-                      tick={{ fontSize: 10 }}
+                      tick={{ fontSize: 12 }}
                       tickFormatter={(x) => String(x).split(" ")[0]}
                     />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 10 }} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                     <Tooltip />
-                    <Legend wrapperStyle={{ fontSize: 11 }} />
+                    <Legend wrapperStyle={{ fontSize: 14 }} />
                     <Bar
                       dataKey="available"
                       fill="#2563eb"

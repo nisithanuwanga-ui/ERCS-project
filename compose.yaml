@@ -22,7 +22,7 @@ services:
       TRUST_PROXY: "1"
     depends_on:
       database: {condition: service_healthy}
-    command: ["node", "--input-type=module", "-e", "import('./backend/dist/backend/src/migrate.js').then(async m=>{await m.migrate();const d=await import('./backend/dist/backend/src/database.js');await d.pool.end()})"]
+    command: ["node", "backend/dist/backend/src/migrate.js"]
   api:
     build: {context: ., dockerfile: deploy/backend.Dockerfile}
     environment: *api_environment

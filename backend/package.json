@@ -1,15 +1,15 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "ERCS API; install dependencies and run shared tooling from the repository root.",
+  "main": "dist/backend/src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "typecheck": "tsc --noEmit",
-    "db:migrate": "tsx src/migrate.ts"
+    "test": "npm --prefix .. test",
+    "dev": "npm --prefix .. run dev:api",
+    "build": "npm --prefix .. run build:api",
+    "start": "npm --prefix .. run start:api",
+    "typecheck": "npm --prefix .. run typecheck",
+    "db:migrate": "npm --prefix .. run db:migrate"
   },
   "keywords": [],
   "author": "",

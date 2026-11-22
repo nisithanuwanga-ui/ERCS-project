@@ -70,16 +70,20 @@ const ShortagesPage = lazy(() =>
     default: m.ShortagesPage,
   })),
 );
+const LoginPage = lazy(() =>
+  import("./pages/LoginPage").then((m) => ({ default: m.LoginPage })),
+);
 
 function App() {
   return (
-    <ErrorBoundary>
-      <BrowserRouter>
+    <BrowserRouter>
+      <ErrorBoundary>
         <AuthProvider>
           <Suspense fallback={<Loading />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/login" element={<AuthPage key="login" />} />
+              <Route path="/login/classic" element={<LoginPage />} />
               <Route
                 path="/register"
                 element={<AuthPage key="register" register />}
@@ -177,8 +181,8 @@ function App() {
             </Routes>
           </Suspense>
         </AuthProvider>
-      </BrowserRouter>
-    </ErrorBoundary>
+      </ErrorBoundary>
+    </BrowserRouter>
   );
 }
 

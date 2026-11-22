@@ -2,19 +2,23 @@
 
 ## Local development
 
-Requirements: Node.js 24, npm, and PostgreSQL 18 (or the development-only embedded PostgreSQL helper). The helper starts an actual PostgreSQL server; it does not emulate the database.
+Requirements: Node.js 24, npm, and PostgreSQL 18 (or the development-only embedded PostgreSQL helper). Run the following commands from the repository root, where `package.json`, `package-lock.json`, and `vite.config.ts` are located. The frontend source is in root `src/`; no separate `frontend/` installation is required. The helper starts an actual PostgreSQL server; it does not emulate the database.
 
 ```sh
 npm ci
-npm run dev:database
+npm run dev:full
 ```
 
-Keep that terminal running. It initializes `.local-db/data`, binds PostgreSQL to loopback port 55432, and creates ignored `.env` configuration only when no `.env` exists. It does not replace existing database configuration. In a second terminal:
+Keep that terminal running. With the local development database configuration, the launcher starts PostgreSQL on loopback port 55432 when needed, initializes `.local-db/data`, applies migrations, and provisions the development administrator if missing before starting the API and Vite together. It creates ignored `.env` configuration only when no `.env` exists and preserves existing configuration. No operational records are seeded.
+
+For a manually managed local database, start it with `npm run dev:database` and keep that process running. Migrate and provision in a second terminal before starting the API and Vite:
 
 ```sh
 npm run db:migrate
 npm run db:provision-dev
-npm run dev:full
+npm run dev:api
+# In another terminal:
+npm run dev
 ```
 
 Open **http://127.0.0.1:5173/** or **http://localhost:5173/**. In `NODE_ENV=development`, a loopback `APP_ORIGIN` trusts both names on its configured port. The API listens on 3001; Vite proxies relative `/api` requests while preserving the browser's Origin. Vite uses port 5173 with `strictPort` so a busy port cannot silently move the UI outside the allowlist. Development administrator credentials are written once to ignored `.local-db/administrator.txt`. The provisioning helper refuses hosted/nondevelopment databases. It inserts no operational demo records. Keep the database process running while using the application.
@@ -23,7 +27,7 @@ Open **http://127.0.0.1:5173/** or **http://localhost:5173/**. In `NODE_ENV=deve
 
 The administrator can invite a coordinator and resource manager from User management. Activation requires the invited email and one-time token; roles are assigned by the administrator. Invitation links are returned once and must be shared privately with the intended recipient. No email delivery service or public account signup is implied. The administrator does not have operational approval powers.
 
-For an existing PostgreSQL server, copy `.env.example` to `.env`, configure the actual connection and a random session secret of at least 32 characters, and run migrations. Database connection strings stay on the backend. Never prefix secrets with `VITE_`.
+For an existing PostgreSQL server, copy `.env.example` to `.env`, configure the actual connection and a random session secret of at least 32 characters, and run `npm run db:migrate` explicitly. The launcher does not automatically migrate or provision external databases. If the external database has no administrator, follow the controlled bootstrap process below. Database connection strings stay on the backend. Never prefix secrets with `VITE_`.
 
 ## Controlled first administrator
 
@@ -48,7 +52,7 @@ Integration tests create an isolated PostgreSQL cluster and persist its director
 
 ## Local Docker Compose
 
-The original untracked root Dockerfile is preserved. Use the explicitly named new Dockerfiles in `deploy/`.
+Compose uses the API and frontend Dockerfiles in `deploy/`. The root `Dockerfile` builds the same frontend image, with SPA fallback and `/api` routing to the private `api:3001` service. All image builds use the root dependency lockfile and Node.js 24.
 
 Set `POSTGRES_PASSWORD` and a random `SESSION_SECRET` in the environment or ignored `.env`. Then:
 

@@ -74,14 +74,11 @@ export function HomePage() {
           <div className="hero-editorial">
             <div>
               <span className="hero-kicker">
-                <span className="pulse-indicator" /> Connected When Seconds Count
+                <span className="pulse-indicator" /> Connected When Seconds
+                Count
               </span>
               <h1 className="hero-headline">
-                Emergency Resource
-                <br />
-                Coordination,
-                <br />
-                <em>Reimagined.</em>
+                Emergency Resource Coordination, <em>Reimagined.</em>
               </h1>
             </div>
             <div className="hero-editorial-aside">
@@ -89,15 +86,18 @@ export function HomePage() {
                 MISSION-CRITICAL OPERATIONS
               </span>
               <p>
-                A unified, real-time command platform bringing incidents, personnel,
-                and life-saving supply logistics together into one coordinated
-                operational picture.
+                A unified, real-time command platform bringing incidents,
+                personnel, and life-saving supply logistics together into one
+                coordinated operational picture.
               </p>
               <div className="hero-cta-group">
                 <Link className="button hero-primary" to="/login">
                   Access Operations Platform <ArrowUpRight size={18} />
                 </Link>
-                <a className="button secondary hero-secondary" href="#about-ercs">
+                <a
+                  className="button secondary hero-secondary"
+                  href="#about-ercs"
+                >
                   Explore Architecture <ArrowRight size={17} />
                 </a>
               </div>
@@ -144,7 +144,9 @@ export function HomePage() {
               </div>
               <ArrowUpRight size={20} />
             </div>
-            <span className="visual-note">Verified Coordination Infrastructure</span>
+            <span className="visual-note">
+              Verified Coordination Infrastructure
+            </span>
           </div>
         </section>
 
@@ -154,21 +156,23 @@ export function HomePage() {
         <section className="about-ercs-section" id="about-ercs">
           <div className="landing-width about-grid">
             <div className="about-narrative">
-              <span className="eyebrow">Enterprise Operational Architecture</span>
+              <span className="eyebrow">
+                Enterprise Operational Architecture
+              </span>
               <h2>
                 Built for the high-stakes reality of critical incident response.
               </h2>
               <p className="lead-paragraph">
-                During natural disasters and large-scale emergencies, communication
-                breakdowns and inventory ambiguity cost lives. ERCS replaces fragmented
-                spreadsheets and disconnected phone chains with a single source of
-                truth.
+                During natural disasters and large-scale emergencies,
+                communication breakdowns and inventory ambiguity cost lives.
+                ERCS replaces fragmented spreadsheets and disconnected phone
+                chains with a single source of truth.
               </p>
               <p className="body-paragraph">
                 Every resource request is tied directly to a verified incident.
                 Inventory allocations run inside concurrency-safe database
-                transactions to guarantee zero double-allocation, and every status
-                transition is recorded in an immutable audit ledger.
+                transactions to guarantee zero double-allocation, and every
+                status transition is recorded in an immutable audit ledger.
               </p>
 
               <div className="about-pillars-grid">
@@ -178,7 +182,10 @@ export function HomePage() {
                   </span>
                   <div>
                     <strong>Situational Awareness</strong>
-                    <p>Live incident tracking, severity grading, and field updates.</p>
+                    <p>
+                      Live incident tracking, severity grading, and field
+                      updates.
+                    </p>
                   </div>
                 </div>
                 <div className="about-pillar-card">
@@ -187,7 +194,10 @@ export function HomePage() {
                   </span>
                   <div>
                     <strong>Atomic Stock Control</strong>
-                    <p>Row-level locking guarantees zero negative or double allocations.</p>
+                    <p>
+                      Row-level locking guarantees zero negative or double
+                      allocations.
+                    </p>
                   </div>
                 </div>
                 <div className="about-pillar-card">
@@ -196,7 +206,10 @@ export function HomePage() {
                   </span>
                   <div>
                     <strong>Squad Coordination</strong>
-                    <p>Conflict-free team assignments with strict single-deployment checks.</p>
+                    <p>
+                      Conflict-free team assignments with strict
+                      single-deployment checks.
+                    </p>
                   </div>
                 </div>
                 <div className="about-pillar-card">
@@ -205,7 +218,10 @@ export function HomePage() {
                   </span>
                   <div>
                     <strong>Role-Based Security</strong>
-                    <p>Granular RBAC boundaries across 5 specialized operational roles.</p>
+                    <p>
+                      Granular RBAC boundaries across 5 specialized operational
+                      roles.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -225,7 +241,10 @@ export function HomePage() {
                   <div className="preview-node node-primary">
                     <span className="node-type">COMMAND CENTER</span>
                     <h4>Central Emergency Operations Center</h4>
-                    <p>Coordinating 4 active disaster sectors across County jurisdiction.</p>
+                    <p>
+                      Coordinating 4 active disaster sectors across County
+                      jurisdiction.
+                    </p>
                     <div className="node-tags">
                       <span>12 Active Squads</span>
                       <span>96.4% Stock Readiness</span>
@@ -331,7 +350,9 @@ export function HomePage() {
                 </span>
                 <div>
                   <small>ROLE-BASED AUTHORIZATION MATRIX</small>
-                  <strong>Five Specialized Roles. One Unified Chain of Command.</strong>
+                  <strong>
+                    Five Specialized Roles. One Unified Chain of Command.
+                  </strong>
                 </div>
               </div>
               <div className="roles-list-stack">
@@ -339,7 +360,9 @@ export function HomePage() {
                   const Icon = r.icon;
                   return (
                     <div className="role-story-row" key={r.role}>
-                      <span className="role-idx">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="role-idx">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
                       <div className="role-icon-box">
                         <Icon size={18} />
                       </div>
@@ -365,7 +388,9 @@ export function HomePage() {
         <section className="final-cta-section">
           <div className="landing-width final-cta-card">
             <div className="cta-copy">
-              <span className="eyebrow cta-eyebrow">Ready for Coordinated Emergency Response?</span>
+              <span className="eyebrow cta-eyebrow">
+                Ready for Coordinated Emergency Response?
+              </span>
               <h2>
                 Clearer decisions.
                 <br />
@@ -373,7 +398,8 @@ export function HomePage() {
               </h2>
               <p>
                 Connect your emergency managers, logistics warehouses, and field
-                officers in one resilient, production-ready operational platform.
+                officers in one resilient, production-ready operational
+                platform.
               </p>
             </div>
             <div className="cta-actions-column">
@@ -438,7 +464,9 @@ export function HomePage() {
         </div>
 
         <div className="footer-bottom-bar">
-          <small>© 2026 Emergency Resource Coordination System. All rights reserved.</small>
+          <small>
+            © 2026 Emergency Resource Coordination System. All rights reserved.
+          </small>
           <div className="footer-meta-tags">
             <span>Clarity</span>
             <span>·</span>

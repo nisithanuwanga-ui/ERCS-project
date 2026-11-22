@@ -1,8 +1,8 @@
 /* ==========================================================================
    ERCS PUBLIC MARKETING & HOME PAGE DESIGN SYSTEM
    Typography Guidelines:
-   - Hero Headings: 56–76px clamp()
-   - Section Headings: 34–48px clamp()
+   - Hero Headings: responsive 34–64px
+   - Section Headings: responsive 28–44px
    - Subheadings: 22–28px clamp()
    - Main Paragraphs: 18–20px clamp()
    - Feature Descriptions: 17–19px
@@ -15,12 +15,21 @@
   background: #f8fafc;
   color: #334155;
   overflow: clip;
+  font-size: var(--font-body);
+}
+
+.public-site main [id] {
+  scroll-margin-top: 104px;
+}
+
+.public-site :is(section, article, div) {
+  min-width: 0;
 }
 
 .landing-width {
   max-width: 1360px;
   margin-inline: auto;
-  padding-inline: 48px;
+  padding-inline: clamp(20px, 4vw, 48px);
 }
 
 @media (max-width: 768px) {
@@ -43,20 +52,23 @@
 }
 
 .landing-header-inner {
-  height: 92px;
-  display: flex;
+  min-height: 84px;
+  padding-block: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   justify-content: space-between;
-  gap: 36px;
+  gap: 24px;
 }
 
 .landing-header nav {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 24px;
   color: #475569;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .landing-header nav a {
@@ -72,6 +84,7 @@
   display: flex;
   gap: 16px;
   align-items: center;
+  justify-self: end;
 }
 
 .nav-access {
@@ -83,8 +96,9 @@
   padding: 12px 22px;
   border-radius: 9px;
   color: #ffffff;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
+  white-space: nowrap;
   box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
   transition:
     background 0.15s,
@@ -116,15 +130,15 @@
    SECTION 1 — HERO SECTION
    ========================================================================== */
 .landing-hero {
-  padding-top: 64px;
-  padding-bottom: 72px;
+  padding-top: clamp(36px, 5vw, 64px);
+  padding-bottom: clamp(40px, 5vw, 72px);
 }
 
 .hero-editorial {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 72px;
-  align-items: end;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
   margin-bottom: 48px;
 }
 
@@ -132,9 +146,9 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #0f766e;
   background: #e6f5f3;
@@ -165,15 +179,17 @@
 }
 
 .hero-headline {
-  font-size: clamp(52px, 5.5vw, 76px);
-  line-height: 1.06;
-  letter-spacing: -0.055em;
-  font-weight: 850;
-  margin-top: 24px;
+  font-size: var(--font-hero);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  font-weight: 750;
+  margin-top: 20px;
+  max-width: 15ch;
   color: #1e293b;
 }
 
 .hero-headline em {
+  display: block;
   font-style: normal;
   background: linear-gradient(115deg, #2563eb 15%, #0f766e 85%);
   background-clip: text;
@@ -183,19 +199,19 @@
 
 .hero-editorial-aside {
   max-width: 440px;
-  padding-bottom: 8px;
+  padding-top: 24px;
 }
 
 .hero-aside-number {
-  font-size: 13px;
-  letter-spacing: 0.16em;
+  font-size: var(--font-label);
+  letter-spacing: 0.07em;
   color: #0f766e;
   font-weight: 700;
   text-transform: uppercase;
 }
 
 .hero-editorial-aside p {
-  font-size: clamp(18px, 1.25vw, 20px);
+  font-size: clamp(1.125rem, 1.25vw, 1.25rem);
   line-height: 1.7;
   color: #475569;
   margin: 16px 0 28px;
@@ -209,13 +225,13 @@
 }
 
 .hero-primary {
-  font-size: 17px;
-  padding: 16px 28px;
+  font-size: 1rem;
+  padding: 14px 20px;
 }
 
 .hero-secondary {
-  font-size: 16px;
-  padding: 16px 24px;
+  font-size: 1rem;
+  padding: 14px 20px;
 }
 
 .cinematic-frame {
@@ -297,7 +313,7 @@
 }
 
 .cinematic-caption > span {
-  font-size: 16px;
+  font-size: 1rem;
   display: flex;
   gap: 10px;
   align-items: center;
@@ -308,7 +324,7 @@
 
 .cinematic-caption > strong {
   font-family: "Manrope", sans-serif;
-  font-size: clamp(30px, 2.5vw, 40px);
+  font-size: clamp(1.875rem, 2.5vw, 2.5rem);
   font-weight: 750;
   line-height: 1.2;
   letter-spacing: -0.04em;
@@ -352,21 +368,21 @@
 }
 
 .response-note small {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.12em;
   color: #0f766e;
 }
 
 .response-note strong {
-  font-size: 17px;
+  font-size: 1.0625rem;
   display: block;
   color: #1e293b;
   margin: 4px 0;
 }
 
 .response-note div > span {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #64748b;
 }
 
@@ -375,7 +391,7 @@
   top: 24px;
   right: 24px;
   color: #f8fafc;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   border: 1px solid rgba(255, 255, 255, 0.35);
   background: rgba(15, 23, 42, 0.65);
@@ -389,7 +405,7 @@
    SECTION 2 — ABOUT ERCS (EDITORIAL SPLIT-SCREEN)
    ========================================================================== */
 .about-ercs-section {
-  padding-block: 104px;
+  padding-block: clamp(56px, 7.5vw, 104px);
   background: #f1f5f9;
   border-top: 1px solid #e2e8f0;
   border-bottom: 1px solid #e2e8f0;
@@ -403,14 +419,14 @@
 }
 
 .about-narrative h2 {
-  font-size: clamp(34px, 3.5vw, 48px);
+  font-size: var(--font-h2);
   line-height: 1.18;
   letter-spacing: -0.04em;
   margin: 16px 0 24px;
 }
 
 .about-narrative .lead-paragraph {
-  font-size: clamp(19px, 1.3vw, 21px);
+  font-size: var(--font-lead);
   line-height: 1.7;
   color: #1e293b;
   font-weight: 500;
@@ -418,7 +434,7 @@
 }
 
 .about-narrative .body-paragraph {
-  font-size: clamp(17px, 1.15vw, 19px);
+  font-size: 1rem;
   line-height: 1.75;
   color: #475569;
   margin-bottom: 36px;
@@ -471,13 +487,13 @@
 
 .about-pillar-card strong {
   display: block;
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: #1e293b;
   margin-bottom: 6px;
 }
 
 .about-pillar-card p {
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.6;
   color: #64748b;
   margin: 0;
@@ -499,6 +515,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   padding-bottom: 20px;
   border-bottom: 1px solid #e2e8f0;
 }
@@ -507,7 +525,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
   letter-spacing: 0.1em;
   color: #1e293b;
 }
@@ -521,7 +539,7 @@
 }
 
 .mockup-pill {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #0f766e;
@@ -544,7 +562,7 @@
 }
 
 .node-type {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.12em;
   color: #2563eb;
@@ -552,13 +570,13 @@
 }
 
 .preview-node h4 {
-  font-size: 20px;
+  font-size: 1.25rem;
   margin: 8px 0;
   color: #1e293b;
 }
 
 .preview-node p {
-  font-size: 16px;
+  font-size: 1rem;
   color: #475569;
   line-height: 1.6;
   margin: 0 0 16px;
@@ -566,11 +584,12 @@
 
 .node-tags {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
 .node-tags span {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   background: #ffffff;
   border: 1px solid #cbd5e1;
@@ -614,12 +633,12 @@
 
 .subnode-card strong {
   display: block;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: #1e293b;
 }
 
 .subnode-card small {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #64748b;
 }
 
@@ -627,7 +646,7 @@
    SECTION 3 — INCIDENT MANAGEMENT (ANIMATED PREVIEW)
    ========================================================================== */
 .landing-incident-section {
-  padding-block: 104px;
+  padding-block: clamp(56px, 7.5vw, 104px);
   background: #ffffff;
 }
 
@@ -635,12 +654,12 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 60px;
+  gap: 40px;
   margin-bottom: 48px;
 }
 
 .landing-section-top h2 {
-  font-size: clamp(34px, 3.5vw, 48px);
+  font-size: var(--font-h2);
   line-height: 1.18;
   letter-spacing: -0.04em;
   margin-top: 16px;
@@ -653,7 +672,7 @@
 
 .landing-section-top p {
   max-width: 480px;
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 1.7;
   color: #475569;
   margin: 0 0 16px;
@@ -663,7 +682,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: #0f766e;
   background: #f0fdfa;
@@ -711,7 +730,7 @@
 }
 
 .incident-list-title h3 {
-  font-size: 20px;
+  font-size: 1.25rem;
   color: #1e293b;
   margin: 0;
 }
@@ -723,6 +742,7 @@
 .severity-pill-group {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .filter-chip {
@@ -730,10 +750,11 @@
   border: 1px solid #e2e8f0;
   padding: 6px 14px;
   border-radius: 20px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #475569;
   cursor: pointer;
+  min-height: 40px;
   transition: all 0.15s;
 }
 
@@ -807,13 +828,13 @@
 }
 
 .item-code {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: #2563eb;
 }
 
 .item-time {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #64748b;
   display: flex;
   align-items: center;
@@ -821,7 +842,7 @@
 }
 
 .item-body h4 {
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 700;
   color: #1e293b;
   margin: 0 0 8px;
@@ -831,11 +852,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
 .item-location {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #64748b;
   display: flex;
   align-items: center;
@@ -843,7 +865,7 @@
 }
 
 .status-pill {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -890,11 +912,12 @@
   display: flex;
   gap: 10px;
   align-items: center;
+  flex-wrap: wrap;
   margin-bottom: 12px;
 }
 
 .code-tag {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 750;
   color: #2563eb;
   background: #eff6ff;
@@ -903,7 +926,7 @@
 }
 
 .severity-badge {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.08em;
   padding: 4px 10px;
@@ -926,13 +949,13 @@
 }
 
 .detail-header h3 {
-  font-size: 26px;
+  font-size: 1.625rem;
   color: #1e293b;
   margin: 0 0 8px;
 }
 
 .detail-loc {
-  font-size: 16px;
+  font-size: 1rem;
   color: #64748b;
   display: flex;
   align-items: center;
@@ -953,12 +976,12 @@
 
 .active-teams-stat strong {
   display: block;
-  font-size: 18px;
+  font-size: 1.125rem;
   color: #1e293b;
 }
 
 .active-teams-stat small {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #64748b;
 }
 
@@ -972,7 +995,7 @@
 }
 
 .lifecycle-label {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: #475569;
@@ -1006,7 +1029,7 @@
   border: 2px solid #cbd5e1;
   display: grid;
   place-items: center;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #64748b;
 }
@@ -1025,7 +1048,7 @@
 }
 
 .step-text {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #475569;
 }
@@ -1058,7 +1081,7 @@
 }
 
 .box-title {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: #64748b;
   text-transform: uppercase;
@@ -1068,7 +1091,7 @@
 }
 
 .incident-updates-box p {
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.65;
   color: #1e293b;
   margin: 0;
@@ -1078,16 +1101,17 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 20px;
 }
 
 .incident-cta {
-  font-size: 16px;
+  font-size: 1rem;
   padding: 14px 24px;
 }
 
 .verification-text {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #64748b;
   display: flex;
   align-items: center;
@@ -1098,7 +1122,7 @@
    SECTION 4 — RESOURCE MANAGEMENT (INVENTORY & DEPOTS)
    ========================================================================== */
 .landing-resource-section {
-  padding-block: 104px;
+  padding-block: clamp(56px, 7.5vw, 104px);
   background: #f1f5f9;
   border-top: 1px solid #e2e8f0;
   border-bottom: 1px solid #e2e8f0;
@@ -1164,13 +1188,13 @@
 }
 
 .cat-info h4 {
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: #1e293b;
   margin: 0 0 4px;
 }
 
 .depot-text {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #64748b;
 }
 
@@ -1179,13 +1203,13 @@
 }
 
 .stock-ratio strong {
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: #1e293b;
   display: block;
 }
 
 .stock-ratio small {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #64748b;
 }
 
@@ -1228,12 +1252,13 @@
   display: flex;
   gap: 12px;
   align-items: center;
+  flex-wrap: wrap;
   margin-bottom: 16px;
   flex-wrap: wrap;
 }
 
 .badge-depot {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: #475569;
   background: #f1f5f9;
@@ -1242,7 +1267,7 @@
 }
 
 .badge-alert-shortage {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 750;
   color: #dc2626;
   background: #fef2f2;
@@ -1255,7 +1280,7 @@
 }
 
 .badge-alert-warning {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 750;
   color: #d97706;
   background: #fffbeb;
@@ -1268,7 +1293,7 @@
 }
 
 .badge-alert-optimal {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 750;
   color: #0f766e;
   background: #f0fdfa;
@@ -1281,13 +1306,13 @@
 }
 
 .telemetry-panel-header h3 {
-  font-size: 26px;
+  font-size: 1.625rem;
   color: #1e293b;
   margin: 0 0 10px;
 }
 
 .item-desc {
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: #475569;
   line-height: 1.6;
   margin: 0;
@@ -1309,7 +1334,7 @@
 }
 
 .pod-label {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.1em;
   color: #64748b;
@@ -1318,8 +1343,8 @@
 }
 
 .pod-val {
-  font-size: clamp(30px, 2.5vw, 36px);
-  font-weight: 850;
+  font-size: clamp(1.875rem, 2.5vw, 2.25rem);
+  font-weight: 750;
   color: #1e293b;
   display: block;
   line-height: 1.1;
@@ -1330,7 +1355,7 @@
 }
 
 .metric-pod small {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #64748b;
   margin-top: 6px;
   display: block;
@@ -1348,7 +1373,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: #1e293b;
   margin-bottom: 10px;
@@ -1391,13 +1416,13 @@
 
 .concurrency-guarantee-note strong {
   display: block;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: #1e3a8a;
   margin-bottom: 4px;
 }
 
 .concurrency-guarantee-note p {
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.6;
   color: #1e40af;
   margin: 0;
@@ -1409,7 +1434,7 @@
 }
 
 .resource-cta {
-  font-size: 16px;
+  font-size: 1rem;
   padding: 14px 24px;
 }
 
@@ -1417,7 +1442,7 @@
    SECTION 5 — RESOURCE REQUEST WORKFLOW (6-STAGE WORKFLOW)
    ========================================================================== */
 .landing-workflow {
-  padding-block: 104px;
+  padding-block: clamp(56px, 7.5vw, 104px);
   background: #ffffff;
 }
 
@@ -1428,7 +1453,7 @@
 }
 
 .landing-section-intro h2 {
-  font-size: clamp(34px, 3.5vw, 48px);
+  font-size: var(--font-h2);
   line-height: 1.18;
   letter-spacing: -0.04em;
   margin-top: 16px;
@@ -1440,7 +1465,7 @@
 }
 
 .landing-section-intro p {
-  font-size: 18px;
+  font-size: 1.125rem;
   color: #475569;
   line-height: 1.7;
   margin-top: 16px;
@@ -1456,7 +1481,7 @@
 
 .workflow-tabs.six-stages {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   background: #f8fafc;
   border-bottom: 1px solid #e2e8f0;
   padding: 8px;
@@ -1466,7 +1491,7 @@
 .workflow-tabs button {
   background: none;
   border: 1px solid transparent;
-  padding: 16px 14px;
+  padding: 14px 10px;
   border-radius: 12px;
   cursor: pointer;
   display: flex;
@@ -1494,7 +1519,7 @@
   background: #e2e8f0;
   display: grid;
   place-items: center;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: #475569;
   flex-shrink: 0;
@@ -1506,10 +1531,10 @@ button[aria-selected="true"] .step-num {
 }
 
 .step-name {
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 650;
   color: #334155;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .step-arrow {
@@ -1558,14 +1583,14 @@ button[aria-selected="true"] .step-num {
 }
 
 .workflow-detail-copy h3 {
-  font-size: clamp(24px, 2.2vw, 32px);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
   line-height: 1.25;
   color: #1e293b;
   margin: 0;
 }
 
 .workflow-detail-copy p {
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 1.7;
   color: #475569;
   margin: 0;
@@ -1580,7 +1605,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .callout-label {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 750;
   letter-spacing: 0.1em;
   color: #2563eb;
@@ -1590,7 +1615,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .workflow-detail-callout p {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: #334155;
   margin: 0;
 }
@@ -1607,11 +1632,13 @@ button[aria-selected="true"] .step-num {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 24px;
 }
 
 .visual-stage-badge {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 750;
   letter-spacing: 0.1em;
   color: #2563eb;
@@ -1621,7 +1648,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .visual-guard-badge {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: #0f766e;
   display: flex;
@@ -1652,13 +1679,13 @@ button[aria-selected="true"] .step-num {
 
 .visual-event-card strong {
   display: block;
-  font-size: 18px;
+  font-size: 1.125rem;
   color: #1e293b;
   margin-bottom: 6px;
 }
 
 .visual-event-card p {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: #475569;
   line-height: 1.6;
   margin: 0;
@@ -1668,7 +1695,7 @@ button[aria-selected="true"] .step-num {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #64748b;
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -1680,7 +1707,7 @@ button[aria-selected="true"] .step-num {
    SECTION 6 — RESPONSE TEAM COORDINATION (SQUADS & DISPATCH)
    ========================================================================== */
 .landing-team-section {
-  padding-block: 104px;
+  padding-block: clamp(56px, 7.5vw, 104px);
   background: #f1f5f9;
   border-top: 1px solid #e2e8f0;
   border-bottom: 1px solid #e2e8f0;
@@ -1725,18 +1752,19 @@ button[aria-selected="true"] .step-num {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 12px;
 }
 
 .team-name-badge h4 {
-  font-size: 18px;
+  font-size: 1.125rem;
   color: #1e293b;
   margin: 4px 0 0;
 }
 
 .team-type-tag {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.08em;
   color: #0f766e;
@@ -1744,7 +1772,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .team-status-badge {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.08em;
   padding: 4px 10px;
@@ -1769,8 +1797,9 @@ button[aria-selected="true"] .step-num {
 
 .team-card-subinfo {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #64748b;
   margin-bottom: 10px;
 }
@@ -1782,7 +1811,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .team-assigned-banner {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: #1e40af;
   background: #eff6ff;
@@ -1810,11 +1839,12 @@ button[aria-selected="true"] .step-num {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   margin-bottom: 12px;
 }
 
 .dossier-type {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 750;
   letter-spacing: 0.1em;
   color: #0f766e;
@@ -1822,7 +1852,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .dossier-pill {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   padding: 4px 12px;
   border-radius: 20px;
@@ -1844,13 +1874,13 @@ button[aria-selected="true"] .step-num {
 }
 
 .dossier-header h3 {
-  font-size: 26px;
+  font-size: 1.625rem;
   color: #1e293b;
   margin: 0 0 8px;
 }
 
 .specialty-text {
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: #475569;
   line-height: 1.6;
   margin: 0;
@@ -1875,7 +1905,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .box-label {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.1em;
   color: #64748b;
@@ -1886,19 +1916,19 @@ button[aria-selected="true"] .step-num {
 
 .dossier-stat-box strong {
   display: block;
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: #1e293b;
 }
 
 .dossier-stat-box small {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #64748b;
   margin-top: 4px;
   display: block;
 }
 
 .equipment-text {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: #334155;
   line-height: 1.6;
   margin: 0;
@@ -1922,12 +1952,12 @@ button[aria-selected="true"] .step-num {
 
 .active-assignment-callout strong {
   display: block;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: #1e3a8a;
 }
 
 .active-assignment-callout small {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #2563eb;
   display: block;
 }
@@ -1936,7 +1966,7 @@ button[aria-selected="true"] .step-num {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: #0f766e;
   background: #f0fdfa;
   border: 1px solid #ccfbf1;
@@ -1948,16 +1978,17 @@ button[aria-selected="true"] .step-num {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 20px;
 }
 
 .team-cta {
-  font-size: 16px;
+  font-size: 1rem;
   padding: 14px 24px;
 }
 
 .dossier-subtext {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #64748b;
   display: flex;
   align-items: center;
@@ -1968,7 +1999,7 @@ button[aria-selected="true"] .step-num {
    SECTION 7 — DASHBOARD PREVIEW MOCKUP
    ========================================================================== */
 .platform-preview-section {
-  padding-block: 104px;
+  padding-block: clamp(56px, 7.5vw, 104px);
   background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
   border-top: 1px solid #dbeafe;
   border-bottom: 1px solid #dbeafe;
@@ -2028,10 +2059,12 @@ button[aria-selected="true"] .step-num {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .product-toolbar > span:first-child {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   display: flex;
   gap: 8px;
@@ -2040,7 +2073,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .tour-label {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #0f766e;
   background: #f0fdfa;
@@ -2054,11 +2087,13 @@ button[aria-selected="true"] .step-num {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
   padding: 28px 32px 20px;
 }
 
 .product-greeting small {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.12em;
   color: #0f766e;
@@ -2067,7 +2102,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .product-greeting h3 {
-  font-size: 24px;
+  font-size: 1.5rem;
   color: #1e293b;
   margin: 6px 0 0;
 }
@@ -2076,7 +2111,7 @@ button[aria-selected="true"] .step-num {
   display: flex;
   gap: 8px;
   align-items: center;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #475569;
 }
@@ -2084,7 +2119,7 @@ button[aria-selected="true"] .step-num {
 .product-signals {
   padding-inline: 32px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 24px;
 }
@@ -2103,19 +2138,19 @@ button[aria-selected="true"] .step-num {
 .product-signals strong {
   display: block;
   color: #1e293b;
-  font-size: 16px;
+  font-size: 1rem;
   margin: 12px 0 4px;
 }
 
 .product-signals small {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #64748b;
   display: block;
 }
 
 .product-panels {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 20px;
   padding: 0 32px 32px;
 }
@@ -2132,23 +2167,25 @@ button[aria-selected="true"] .step-num {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 16px;
 }
 
 .product-chart strong,
 .product-readiness > strong {
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: #1e293b;
 }
 
 .product-chart > div > span {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: #0f766e;
 }
 
 .product-chart text {
-  font-size: 13px;
+  font-size: 0.8125rem;
   fill: #64748b;
   font-weight: 600;
   font-family: "DM Sans", sans-serif;
@@ -2163,14 +2200,14 @@ button[aria-selected="true"] .step-num {
 }
 
 .product-readiness > div > span {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   color: #1e293b;
 }
 
 .product-readiness small {
   display: block;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 400;
   color: #64748b;
   margin-top: 4px;
@@ -2178,7 +2215,7 @@ button[aria-selected="true"] .step-num {
 
 .preview-caption {
   text-align: center;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #64748b;
   margin-top: 24px;
 }
@@ -2187,7 +2224,7 @@ button[aria-selected="true"] .step-num {
    SECTION 8 — SECURITY AND ACCESS CONTROL (5 SPECIALIZED ROLES)
    ========================================================================== */
 .access-story {
-  padding-block: 104px;
+  padding-block: clamp(56px, 7.5vw, 104px);
   background: #ffffff;
   border-top: 1px solid #e2e8f0;
 }
@@ -2200,7 +2237,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .access-story-copy h2 {
-  font-size: clamp(34px, 3.5vw, 48px);
+  font-size: var(--font-h2);
   line-height: 1.18;
   letter-spacing: -0.04em;
   margin: 16px 0 20px;
@@ -2212,7 +2249,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .access-story-copy p {
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 1.7;
   color: #475569;
   margin: 0 0 28px;
@@ -2231,7 +2268,7 @@ button[aria-selected="true"] .step-num {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 16px;
+  font-size: 1rem;
   color: #334155;
   line-height: 1.5;
 }
@@ -2260,7 +2297,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .role-story-heading small {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.12em;
   color: #2563eb;
@@ -2269,7 +2306,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .role-story-heading strong {
-  font-size: 18px;
+  font-size: 1.125rem;
   color: #1e293b;
   display: block;
   margin-top: 4px;
@@ -2300,7 +2337,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .role-idx {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 750;
   color: #64748b;
   background: #f1f5f9;
@@ -2331,17 +2368,18 @@ button[aria-selected="true"] .step-num {
 .role-title-line {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 4px;
 }
 
 .role-title-line strong {
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: #1e293b;
 }
 
 .role-scope-badge {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #0f766e;
   background: #f0fdfa;
@@ -2351,7 +2389,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .role-info p {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #64748b;
   line-height: 1.5;
   margin: 0;
@@ -2372,23 +2410,23 @@ button[aria-selected="true"] .step-num {
 .final-cta-card {
   background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
   border-radius: 24px;
-  padding: 64px 72px;
+  padding: 56px 48px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 48px;
+  gap: 32px;
   color: #ffffff;
   box-shadow: 0 25px 70px rgba(15, 23, 42, 0.15);
 }
 
 .cta-eyebrow {
   color: #67e8f9;
-  font-size: 14px;
+  font-size: 0.875rem;
   margin-bottom: 12px;
 }
 
 .cta-copy h2 {
-  font-size: clamp(38px, 4vw, 52px);
+  font-size: var(--font-h2);
   line-height: 1.1;
   letter-spacing: -0.04em;
   color: #ffffff;
@@ -2396,7 +2434,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .cta-copy p {
-  font-size: clamp(18px, 1.25vw, 20px);
+  font-size: clamp(1.125rem, 1.25vw, 1.25rem);
   line-height: 1.65;
   color: #e2e8f0;
   max-width: 520px;
@@ -2408,15 +2446,15 @@ button[aria-selected="true"] .step-num {
   flex-direction: column;
   gap: 16px;
   align-items: flex-start;
-  flex-shrink: 0;
+  flex: 0 1 360px;
 }
 
 .cta-primary-btn {
   background: #ffffff;
   color: #1e3a8a;
-  font-size: 18px;
+  font-size: 1rem;
   font-weight: 700;
-  padding: 18px 32px;
+  padding: 16px 24px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
@@ -2428,7 +2466,7 @@ button[aria-selected="true"] .step-num {
 
 .cta-secondary-link {
   color: #67e8f9;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -2442,7 +2480,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .demo-credentials-callout {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #cbd5e1;
 }
 
@@ -2457,13 +2495,16 @@ button[aria-selected="true"] .step-num {
 
 .footer-top-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.3fr;
-  gap: 52px;
+  grid-template-columns: minmax(0, 1.7fr) repeat(2, minmax(0, 1fr)) minmax(
+      0,
+      1.3fr
+    );
+  gap: 32px;
   margin-bottom: 52px;
 }
 
 .footer-brand-col p {
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.7;
   color: #64748b;
   margin: 16px 0 24px;
@@ -2474,7 +2515,7 @@ button[aria-selected="true"] .step-num {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #0f766e;
   background: #f0fdfa;
@@ -2498,7 +2539,7 @@ button[aria-selected="true"] .step-num {
 }
 
 .footer-links-col h4 {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 750;
   color: #1e293b;
   margin: 0 0 8px;
@@ -2506,7 +2547,7 @@ button[aria-selected="true"] .step-num {
 
 .footer-links-col a,
 .footer-links-col span {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: #64748b;
   transition: color 0.15s;
 }
@@ -2519,10 +2560,16 @@ button[aria-selected="true"] .step-num {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
   padding-top: 32px;
   border-top: 1px solid #f1f5f9;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #64748b;
+}
+
+.footer-bottom-bar small {
+  font-size: var(--font-meta);
 }
 
 .footer-meta-tags {
@@ -2556,10 +2603,63 @@ button[aria-selected="true"] .step-num {
   .cinematic-frame {
     height: 400px;
   }
+
+  .landing-section-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .landing-section-top p {
+    max-width: 65ch;
+  }
+
+  .hero-editorial-aside {
+    max-width: 65ch;
+    padding-top: 0;
+  }
+
+  .hero-headline {
+    max-width: 18ch;
+  }
+
+  .final-cta-card {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-inline: clamp(20px, 4vw, 48px);
+  }
+
+  .cta-actions-column {
+    flex-basis: auto;
+  }
+
+  .footer-top-grid,
+  .product-signals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
+  .cinematic-caption {
+    top: 80px;
+    bottom: auto;
+    left: 28px;
+    right: 28px;
+  }
+
+  .response-note {
+    left: 28px;
+    right: 28px;
+    bottom: 28px;
+  }
+
   .landing-header-inner {
+    grid-template-columns: 1fr auto;
     gap: 16px;
   }
 
@@ -2574,7 +2674,7 @@ button[aria-selected="true"] .step-num {
     flex-direction: column;
     align-items: stretch;
     gap: 6px;
-    max-height: calc(100dvh - 92px);
+    max-height: calc(100dvh - 84px);
     overflow-y: auto;
     padding: 16px 24px 24px;
     background: #f8fafc;
@@ -2619,5 +2719,254 @@ button[aria-selected="true"] .step-num {
 
   .final-cta-card {
     padding: 40px 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .landing-header-inner {
+    min-height: 76px;
+    padding-block: 12px;
+  }
+
+  .landing-header .brand small {
+    font-size: 0.75rem;
+  }
+
+  .hero-editorial {
+    gap: 28px;
+    margin-bottom: 32px;
+  }
+
+  .hero-kicker {
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    padding: 8px 12px;
+  }
+
+  .hero-headline {
+    max-width: 100%;
+    font-size: clamp(2rem, 8.5vw, 3rem);
+  }
+
+  .hero-editorial-aside p,
+  .landing-section-top p,
+  .landing-section-intro p,
+  .workflow-detail-copy p,
+  .access-story-copy p,
+  .cta-copy p {
+    font-size: 1rem;
+  }
+
+  .hero-cta-group {
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .hero-cta-group .button,
+  .cta-actions-column,
+  .cta-actions-column .button {
+    width: 100%;
+  }
+
+  .cinematic-frame {
+    height: auto;
+  }
+
+  .cinematic-frame > img {
+    display: block;
+    height: 320px;
+    border-radius: 0;
+  }
+
+  .cinematic-shade,
+  .hero-network {
+    height: 320px;
+    bottom: auto;
+  }
+
+  .cinematic-caption {
+    top: 180px;
+    left: 20px;
+    right: 20px;
+    bottom: auto;
+  }
+
+  .cinematic-caption > span {
+    font-size: 0.875rem;
+    letter-spacing: 0;
+  }
+
+  .cinematic-caption > strong {
+    font-size: 1.75rem;
+  }
+
+  .response-note {
+    position: relative;
+    inset: auto;
+    padding: 20px;
+    gap: 12px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .response-note strong {
+    font-size: 1rem;
+  }
+
+  .response-note > svg {
+    display: none;
+  }
+
+  .visual-note {
+    top: 16px;
+    right: auto;
+    left: 16px;
+    max-width: calc(100% - 32px);
+    font-size: 0.75rem;
+  }
+
+  .about-grid,
+  .incident-console-grid,
+  .resource-showcase-grid,
+  .team-coordination-grid,
+  .access-story-grid {
+    gap: 28px;
+  }
+
+  .command-telemetry-mockup,
+  .incident-detail-card,
+  .resource-telemetry-panel,
+  .workflow-detail,
+  .workflow-card-stack,
+  .team-dossier-panel,
+  .role-story {
+    padding: 20px;
+  }
+
+  .incident-list-header,
+  .incident-stream-item,
+  .resource-preview-card,
+  .team-selection-card {
+    padding: 20px 16px;
+  }
+
+  .detail-header,
+  .card-top-row,
+  .progress-labels {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .cat-info {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .stock-ratio {
+    margin-left: 60px;
+    text-align: left;
+  }
+
+  .item-meta-top,
+  .team-card-subinfo {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .lifecycle-track-box,
+  .incident-updates-box,
+  .availability-progress-card,
+  .concurrency-guarantee-note,
+  .dossier-stat-box {
+    padding: 16px;
+  }
+
+  .lifecycle-stepper {
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+  }
+
+  .step-node {
+    flex: 1 1 40%;
+  }
+
+  .step-connector {
+    display: none;
+  }
+
+  .workflow-tabs button {
+    padding: 12px 8px;
+    gap: 8px;
+  }
+
+  .workflow-tabs .step-arrow {
+    display: none;
+  }
+
+  .workflow-detail {
+    gap: 24px;
+  }
+
+  .visual-event-card {
+    padding: 20px 16px;
+  }
+
+  .role-story-row {
+    padding: 16px 0;
+    gap: 12px;
+  }
+
+  .role-idx,
+  .role-check {
+    display: none;
+  }
+
+  .role-story-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .role-story-heading .icon-circle {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  .product-rail {
+    display: none;
+  }
+
+  .product-toolbar,
+  .product-greeting,
+  .product-chart,
+  .product-readiness {
+    padding: 20px;
+  }
+
+  .product-signals {
+    padding-inline: 20px;
+    gap: 12px;
+  }
+
+  .product-signals > div {
+    padding: 16px 12px;
+  }
+
+  .product-panels {
+    padding: 0 20px 20px;
+  }
+
+  .product-chart svg {
+    max-width: 100%;
+  }
+
+  .footer-top-grid {
+    gap: 32px 24px;
+  }
+
+  .footer-brand-col,
+  .footer-links-col:last-child {
+    grid-column: 1 / -1;
   }
 }

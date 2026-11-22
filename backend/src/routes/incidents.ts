@@ -120,7 +120,17 @@ function parseIncident(
 }
 
 function parseId(value: string | undefined): string | undefined {
-  return value && /^[1-9]\d*$/.test(value) ? value : undefined;
+  if (!value) return undefined;
+  const trimmed = value.trim();
+  if (
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+      trimmed,
+    ) ||
+    /^[1-9]\d*$/.test(trimmed)
+  ) {
+    return trimmed;
+  }
+  return undefined;
 }
 
 function handleDatabaseError(error: unknown, res: Response): void {
@@ -145,7 +155,7 @@ router.get("/", async (_req, res) => {
 router.get("/:id", async (req, res) => {
   const id = parseId(req.params.id);
   if (!id) {
-    res.status(400).json({ success: false, message: "Incident ID must be a positive integer" });
+    res.status(400).json({ success: false, message: "Incident ID must be a valid identifier" });
     return;
   }
 
@@ -175,10 +185,20 @@ router.post("/", async (req, res) => {
 
   const incident = parsed.values!;
   try {
+    const catRes = await pool.query(
+      `SELECT id FROM reference_data WHERE kind='incident_category' ORDER BY (name ILIKE $1) DESC, id LIMIT 1`,
+      [incident.incident_type || ""],
+    );
+    const userRes = await pool.query(
+      `SELECT id FROM users ORDER BY created_at LIMIT 1`,
+    );
+    const defaultCategoryId = catRes.rows[0]?.id;
+    const defaultReporterId = userRes.rows[0]?.id;
+
     const result = await pool.query(
       `INSERT INTO incidents
-         (title, description, incident_type, severity, status, location, latitude, longitude)
-       VALUES ($1, $2, $3, COALESCE($4, 'medium'), COALESCE($5, 'reported'), $6, $7, $8)
+         (title, description, incident_type, severity, priority, status, location, latitude, longitude, category_id, reporter_id)
+       VALUES ($1, $2, $3, COALESCE($4, 'medium'), COALESCE($4, 'medium'), COALESCE($5, 'reported'), $6, $7, $8, $9, $10)
        RETURNING id, title, description, incident_type, severity, status, location,
                  latitude, longitude, created_at, updated_at`,
       [
@@ -190,6 +210,8 @@ router.post("/", async (req, res) => {
         incident.location,
         incident.latitude ?? null,
         incident.longitude ?? null,
+        defaultCategoryId,
+        defaultReporterId,
       ],
     );
     res.status(201).json({ success: true, incident: result.rows[0] });
@@ -201,7 +223,7 @@ router.post("/", async (req, res) => {
 router.patch("/:id", async (req, res) => {
   const id = parseId(req.params.id);
   if (!id) {
-    res.status(400).json({ success: false, message: "Incident ID must be a positive integer" });
+    res.status(400).json({ success: false, message: "Incident ID must be a valid identifier" });
     return;
   }
 
@@ -237,7 +259,7 @@ router.patch("/:id", async (req, res) => {
 router.delete("/:id", async (req, res) => {
   const id = parseId(req.params.id);
   if (!id) {
-    res.status(400).json({ success: false, message: "Incident ID must be a positive integer" });
+    res.status(400).json({ success: false, message: "Incident ID must be a valid identifier" });
     return;
   }
 
