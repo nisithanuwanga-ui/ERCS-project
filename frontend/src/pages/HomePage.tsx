@@ -74,7 +74,7 @@ export function HomePage() {
             SECTION 1 — HERO SECTION
             ========================================================================= */}
         <section className="landing-hero landing-width" id="hero">
-          <p className="integration-preview-notice">Interactive product preview. Example incidents, stock levels and teams are illustrative, not live operational records. Sign-in uses accounts issued by your ERCS administrator; additional coordination services are still being connected.</p>
+          <p className="integration-preview-notice">Interactive product preview. Example incidents, stock levels and teams are illustrative, not live operational records. Sign-in uses accounts issued by your ERCS1 administrator; additional coordination services are still being connected.</p>
           <div className="hero-editorial">
             <div>
               <span className="hero-kicker">
@@ -101,7 +101,7 @@ export function HomePage() {
                 <Link className="button hero-primary" to="/login">
                   Access Operations Platform <ArrowUpRight size={18} />
                 </Link>
-                <a className="button secondary hero-secondary" href="#about-ercs">
+                <a className="button secondary hero-secondary" href="#about-ERCS1">
                   Explore Architecture <ArrowRight size={17} />
                 </a>
               </div>
@@ -417,7 +417,7 @@ export function HomePage() {
           <div className="footer-links-col">
             <h4>Platform Architecture</h4>
             <a href="#hero">Overview</a>
-            <a href="#about-ercs">About ERCS</a>
+            <a href="#about-ercs">About ERCS 123</a>
             <a href="#incident-management">Incident Stream</a>
             <a href="#resource-management">Resource Catalog</a>
             <a href="#workflow">6-Stage Workflow</a>

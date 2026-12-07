@@ -752,8 +752,8 @@ export function IncidentsWorkspace() {
           </div>
         </div>
         <Chart
-          title="Incident priority distribution"
-          subtitle="All authorized incidents · live totals"
+          title="Incident type distribution"
+          subtitle="All reported incidents · live totals"
           points={w.summary.data?.data.distribution}
         />
         <Chart
@@ -763,7 +763,7 @@ export function IncidentsWorkspace() {
           donut
         />
       </div>
-      <p className="info-note">Incident records are connected. Summary charts, priority and assigned-team data are awaiting backend support.</p>
+      <p className="info-note">Incident totals and severity are connected. Priority and assigned-team data are awaiting backend support.</p>
       <Filters w={w} placeholder="Search incident ID, title, or location…">
         <TextFilter w={w} name="incident_type" label="Incident type" />
         <Select

@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify preserved backend
+      - name: Verify backend integrity snapshot
         run: node scripts/verify-backend.mjs --portable
       - name: Build images
         run: |
