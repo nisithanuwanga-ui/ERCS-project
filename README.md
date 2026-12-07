@@ -36,3 +36,7 @@ From the root, `node scripts/verify-backend.mjs` verifies the backend source/con
 Follow [Docker instructions](docker/README.md) for local PostgreSQL or the existing external database. CI validates frontend/backend builds, container builds, real disposable incident CRUD, and supported browser flows. The separate image-publication workflow is manual.
 
 Work branch: `samhi-frontend-docker`. The original `devops` folder is the untouched backup; none of its legacy backend implementation is included here.
+
+
+Implemented!!
+test 02
