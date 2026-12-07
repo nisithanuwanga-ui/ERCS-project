@@ -9,13 +9,18 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "db:migrate": "tsx src/migrate.ts"
+    "db:migrate": "tsx src/migrate.ts",
+    "auth:create-admin": "node dist/create-admin.js",
+    "auth:create-admin:dev": "tsx src/create-admin.ts",
+    "auth:reset-admin-password": "node dist/reset-admin-password.js",
+    "auth:reset-admin-password:dev": "tsx src/reset-admin-password.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.8",
     "express": "^5.3.0",

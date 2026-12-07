@@ -14,4 +14,4 @@ for (const entry of baseline.files) {
   if (actual !== (portable ? entry.CanonicalSha256 : entry.Sha256)) { console.error("CHANGED: " + entry.Path); mismatches++; }
 }
 if (mismatches) process.exitCode = 1;
-else console.log("PASS: all " + baseline.files.length + " teammate backend SHA-256 hashes match" + (portable ? " (line endings normalized for CI)." : " (exact bytes)."));
+else console.log("PASS: all " + baseline.files.length + " backend integrity hashes match" + (portable ? " (line endings normalized for CI)." : " (exact bytes)."));

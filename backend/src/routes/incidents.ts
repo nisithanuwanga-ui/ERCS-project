@@ -1,4 +1,5 @@
 import { Router, type Response } from "express";
+import { csrfForMutation, requireAuth, requireRole } from "../auth/router.js";
 import { pool } from "../db.js";
 
 const severities = ["low", "medium", "high", "critical"] as const;
@@ -41,6 +42,7 @@ const incidentFields: IncidentField[] = [
 ];
 
 const router = Router();
+router.use(requireAuth, csrfForMutation);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -119,13 +121,19 @@ function parseIncident(
   return { values };
 }
 
-function parseId(value: string | undefined): string | undefined {
-  return value && /^[1-9]\d*$/.test(value) ? value : undefined;
+function parseId(value: string | string[] | undefined): string | undefined {
+  const id = Array.isArray(value) ? value[0] : value;
+  return id && /^[1-9]\d*$/.test(id) ? id : undefined;
 }
 
 function handleDatabaseError(error: unknown, res: Response): void {
   console.error("Incident database request failed:", error);
-  res.status(500).json({ success: false, message: "Unable to process incident request" });
+  const message = "Unable to process incident request";
+  res.status(500).json({
+    success: false,
+    error: { code: "DATABASE_ERROR", message },
+    message,
+  });
 }
 
 router.get("/", async (_req, res) => {
@@ -137,6 +145,66 @@ router.get("/", async (_req, res) => {
        ORDER BY created_at DESC, id DESC`,
     );
     res.status(200).json({ success: true, incidents: result.rows });
+  } catch (error) {
+    handleDatabaseError(error, res);
+  }
+});
+
+router.get("/summary", async (_req, res) => {
+  try {
+    const result = await pool.query(
+      `WITH totals AS (
+         SELECT
+           COUNT(*) AS total,
+           COUNT(*) FILTER (WHERE status IN ('reported', 'investigating', 'responding')) AS active,
+           COUNT(*) FILTER (
+             WHERE severity = 'critical'
+               AND status IN ('reported', 'investigating', 'responding')
+           ) AS critical,
+           COUNT(*) FILTER (WHERE status IN ('resolved', 'closed')) AS resolved
+         FROM incidents
+       ),
+       incident_types AS (
+         SELECT incident_type AS name, COUNT(*) AS value
+         FROM incidents
+         GROUP BY incident_type
+       ),
+       severities AS (
+         SELECT severity AS name, COUNT(*) AS value
+         FROM incidents
+         GROUP BY severity
+       )
+       SELECT
+         json_build_object(
+           'total', totals.total,
+           'active', totals.active,
+           'critical', totals.critical,
+           'resolved', totals.resolved
+         ) AS counts,
+         COALESCE(
+           (SELECT json_agg(json_build_object('name', name, 'value', value)
+                            ORDER BY value DESC, name)
+            FROM incident_types),
+           '[]'::json
+         ) AS distribution,
+         COALESCE(
+           (SELECT json_agg(json_build_object('name', name, 'value', value)
+                            ORDER BY CASE name
+                              WHEN 'critical' THEN 1
+                              WHEN 'high' THEN 2
+                              WHEN 'medium' THEN 3
+                              ELSE 4
+                            END)
+            FROM severities),
+           '[]'::json
+         ) AS secondary
+       FROM totals`,
+    );
+
+    res.status(200).json({
+      success: true,
+      data: { ...result.rows[0], activity: [] },
+    });
   } catch (error) {
     handleDatabaseError(error, res);
   }
@@ -166,7 +234,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-router.post("/", async (req, res) => {
+router.post("/", requireRole("administrator", "coordinator", "field_officer"), async (req, res) => {
   const parsed = parseIncident(req.body, false);
   if (parsed.errors) {
     res.status(400).json({ success: false, errors: parsed.errors });
@@ -198,7 +266,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-router.patch("/:id", async (req, res) => {
+router.patch("/:id", requireRole("administrator", "coordinator"), async (req, res) => {
   const id = parseId(req.params.id);
   if (!id) {
     res.status(400).json({ success: false, message: "Incident ID must be a positive integer" });
@@ -234,7 +302,7 @@ router.patch("/:id", async (req, res) => {
   }
 });
 
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", requireRole("administrator", "coordinator"), async (req, res) => {
   const id = parseId(req.params.id);
   if (!id) {
     res.status(400).json({ success: false, message: "Incident ID must be a positive integer" });

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../app/useAuth';
 import { Mail, LockKeyhole, Eye, EyeOff, ArrowRight, Loader2, Check } from 'lucide-react';
 
@@ -115,7 +115,7 @@ export const LoginForm: React.FC = () => {
             </div>
             Remember me
           </label>
-          <a href="/support" className="forgot-link">Forgot password?</a>
+          <Link to="/support" className="forgot-link">Contact support</Link>
         </div>
 
         <button 

@@ -1,50 +1,71 @@
 {
-  "baselineCommit": "dfde0187a198a98e575d56b9c54363ded6b2621b",
-  "files": [
-    {
-      "Path": "backend/.env.example",
-      "Sha256": "E2D66D394B025842738BD0322EAB82DF4B783C47BF19ED54CE40AF1175C7E5CC",
-      "CanonicalSha256": "A97F6928EC532FE1F330C515297EE7C76D4189CB3DE867C02BEFAB9127F53311"
-    },
-    {
-      "Path": "backend/package-lock.json",
-      "Sha256": "204ED545D3BBC187FA47BED2DEB8AE4C0C6326191839EC2070277926607BB0F3",
-      "CanonicalSha256": "BAF9F24EDCC76E8D904413017AB088798383B4561823D108FB36B7CAC4E6D0D3"
-    },
-    {
-      "Path": "backend/package.json",
-      "Sha256": "E365015A22065647C474A851771543FE25CE0F596D5B8D7CF16C79F9F115984E",
-      "CanonicalSha256": "39CC2C4E99C5CF2CFB54F0C7CCFB23C99871BD95598CB0E6D70EC429255744C8"
-    },
-    {
-      "Path": "backend/sql/001_create_incidents.sql",
-      "Sha256": "677C0D7DD8E39E7218A0FDE72A9A33BF5FC2B83965D5C0F29CDCC8D30E3046B8",
-      "CanonicalSha256": "A1EAB34647EB1D0F4CFC614BE0105CC7222F5D0F44311EBF06C0B3D06D966B6A"
-    },
-    {
-      "Path": "backend/src/db.ts",
-      "Sha256": "1C14B761D7E2476E8D7165EA7251614CF9D8EE56262CD53AA09B16E74A10B174",
-      "CanonicalSha256": "6D72A5F139DDE8D6E22E6516C0BC983F9AB14465CFFC42D7AA5D4E4D7CB7D498"
-    },
-    {
-      "Path": "backend/src/migrate.ts",
-      "Sha256": "1952EE16A9EE84600F1C6E5CA07345B98A38DB09258B6EACCE28556196BB9A81",
-      "CanonicalSha256": "CB4D69FBBAB023E6EE8CAE246C66EB33F3BC84B14E0074612FD451683EABC6AF"
-    },
-    {
-      "Path": "backend/src/routes/incidents.ts",
-      "Sha256": "204412C53595E3E00C475BFACE3231CCDCBBC49C3F69021290A931947A63C9C3",
-      "CanonicalSha256": "6FB02CA86DA22D57FFDBC7DBA214BC1E6DFF8775C37430E9350D56EF4BFF744A"
-    },
-    {
-      "Path": "backend/src/server.ts",
-      "Sha256": "6A3052D146A86D326EE6EB0F5AC389D3579BBDE103D3322E950241A9AF8A094F",
-      "CanonicalSha256": "DE05D0D8BB2802BCA83BD2995A81A010E58718E25EE71E22B099119FE4FFEA66"
-    },
-    {
-      "Path": "backend/tsconfig.json",
-      "Sha256": "089AEFFB01AF03EC980FF4326270281287F1C325821A7C717C482CB8A7FAC875",
-      "CanonicalSha256": "77663CCB15008929D0FD369C7D8E5DD7B9E09F15444E50FEEE98BC514F07C19F"
-    }
-  ]
+    "baselineCommit":  "dfde0187a198a98e575d56b9c54363ded6b2621b",
+    "snapshotUpdated":  "2026-11-17: existing database authentication integration",
+    "files":  [
+                  {
+                      "Path":  "backend/.env.example",
+                      "Sha256":  "236BA673AD1765BC4BA752A73E2DCA46FF781BE1D7BD5BA7BF2A6F2E4271885B",
+                      "CanonicalSha256":  "E7F9662AF02FB3C7C71560D2A8608D984A51FB0B436142F8633E8E807C019E35"
+                  },
+                  {
+                      "Path":  "backend/package-lock.json",
+                      "Sha256":  "42BDAC4EFF56EF1862B6A0DAC5AC5733FADE902D9DE0F096498C47AF67DB882C",
+                      "CanonicalSha256":  "7823B2BA5D50CD2DDCFBFE5FD29426DE7676D587676AE684AF682D90412CA0AA"
+                  },
+                  {
+                      "Path":  "backend/package.json",
+                      "Sha256":  "CC08A4514411A0AD835296F6B6EF3F939660EB757937A622EFF8DB23D9B4731B",
+                      "CanonicalSha256":  "4D46A6AFE97815C50905E6E41AE4303038815041C79F936117E2AA2AB1C9940F"
+                  },
+                  {
+                      "Path":  "backend/sql/001_create_incidents.sql",
+                      "Sha256":  "677C0D7DD8E39E7218A0FDE72A9A33BF5FC2B83965D5C0F29CDCC8D30E3046B8",
+                      "CanonicalSha256":  "A1EAB34647EB1D0F4CFC614BE0105CC7222F5D0F44311EBF06C0B3D06D966B6A"
+                  },
+                  {
+                      "Path":  "backend/sql/002_create_auth.sql",
+                      "Sha256":  "4118D505FAFB2188D84F7ADA699F840534D7B0FD6588FA45B2A562D61981C4AE",
+                      "CanonicalSha256":  "4118D505FAFB2188D84F7ADA699F840534D7B0FD6588FA45B2A562D61981C4AE"
+                  },
+                  {
+                      "Path":  "backend/src/auth/router.ts",
+                      "Sha256":  "60305AD0C7E21906D28F74F76321C1B6F61DFF3D689DD374B53846320A7CDBD3",
+                      "CanonicalSha256":  "60305AD0C7E21906D28F74F76321C1B6F61DFF3D689DD374B53846320A7CDBD3"
+                  },
+                  {
+                      "Path":  "backend/src/auth/security.ts",
+                      "Sha256":  "A7601E4FC416FBD1FEF31161D33B3A52DFC2E11DB8C5FBBEEFF223377B2A7030",
+                      "CanonicalSha256":  "A7601E4FC416FBD1FEF31161D33B3A52DFC2E11DB8C5FBBEEFF223377B2A7030"
+                  },
+                  {
+                      "Path":  "backend/src/create-admin.ts",
+                      "Sha256":  "8ECED92345A4DB8A42BCC754F8FF564CE085797420707E70C149FC36661E0491",
+                      "CanonicalSha256":  "8ECED92345A4DB8A42BCC754F8FF564CE085797420707E70C149FC36661E0491"
+                  },
+                  {
+                      "Path":  "backend/src/db.ts",
+                      "Sha256":  "1C14B761D7E2476E8D7165EA7251614CF9D8EE56262CD53AA09B16E74A10B174",
+                      "CanonicalSha256":  "6D72A5F139DDE8D6E22E6516C0BC983F9AB14465CFFC42D7AA5D4E4D7CB7D498"
+                  },
+                  {
+                      "Path":  "backend/src/migrate.ts",
+                      "Sha256":  "B2BBF187BCF0549BA8660574ADA90AA4AB64C3997E82A00C249D2D86E4686714",
+                      "CanonicalSha256":  "8B5E8CA971DDC92FA56C3FE6833A91D0EF7780709920359A0031F091A0D18AAC"
+                  },
+                  {
+                      "Path":  "backend/src/routes/incidents.ts",
+                      "Sha256":  "1DF1065B79DCAE42A8601C5EA2C5DF2F6ACCCCB4C763542CCEB618525ED1DF71",
+                      "CanonicalSha256":  "081A5513806BF38228735BCB5BF8B0636562F53D36847B5480A178FEC045DC81"
+                  },
+                  {
+                      "Path":  "backend/src/server.ts",
+                      "Sha256":  "28F5DA155C5E622E133256B374879062AE3BF3234E79C972A127C607140D8031",
+                      "CanonicalSha256":  "DD3FDF65AE8EE34A46616A7DBF13AA722C6C0BBE5AE459B4C273C08FC882FDFA"
+                  },
+                  {
+                      "Path":  "backend/tsconfig.json",
+                      "Sha256":  "089AEFFB01AF03EC980FF4326270281287F1C325821A7C717C482CB8A7FAC875",
+                      "CanonicalSha256":  "77663CCB15008929D0FD369C7D8E5DD7B9E09F15444E50FEEE98BC514F07C19F"
+                  }
+              ]
 }

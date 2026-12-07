@@ -14,12 +14,13 @@ docker compose up --build -d
 docker compose ps
 ```
 
-Visit `http://localhost:8080`. API and database readiness are proxied at `/api/health` and `/api/db-health`. The database has no published host port. The one-shot migration service runs only the teammate's original SQL against the Compose database. Service dependencies wait for database health, successful migration and database-backed API health.
+Visit `http://localhost:8080`. API and database readiness are proxied at `/api/health` and `/api/db-health`. The database has no published host port. The one-shot migration service applies the incident and authentication schemas to the Compose database. Service dependencies wait for database health, successful migration and database-backed API health. Create the initial administrator with `docker compose exec -it backend npm run auth:create-admin -- --email admin@example.org --name "ERCS Administrator" --organization "Emergency Services"`.
 
 Run the destructive CRUD smoke check only against this disposable local database:
 
 ```sh
-# Set ERCS_TEST_MUTATIONS=1 and ERCS_API_URL=http://127.0.0.1:8080/api/
+# Set ERCS_TEST_MUTATIONS=1, ERCS_API_URL=http://127.0.0.1:8080/api/,
+# ERCS_SMOKE_EMAIL, and ERCS_SMOKE_PASSWORD for the disposable administrator.
 node scripts/smoke-incidents.mjs
 ```
 
@@ -34,7 +35,7 @@ docker compose -f compose.external.yaml config --quiet
 docker compose -f compose.external.yaml up --build -d
 ```
 
-This configuration has no database or migration service. It does not apply schema changes on startup. The backend retains its actual PostgreSQL connection implementation. Do not run mutation smoke tests against an existing team database.
+This configuration has no database or migration service and does not apply schema changes on startup. It uses the existing `public.users` account table and adds only auth support tables. Review the SQL migration, then run `docker compose -f compose.external.yaml run --rm backend node dist/migrate.js` against the selected database. Existing active accounts can be promoted to the first administrator with `npm run auth:create-admin -- --email existing@example.org --promote-existing` if no administrator exists. Do not run the destructive incident smoke check against an existing team database.
 
 ## Browser and networking behavior
 
@@ -46,4 +47,4 @@ Nginx preserves React history routes, proxies `/api/` to `backend:5000`, forward
 
 `images.yml` is a manually triggered GHCR publication workflow. It publishes commit-tagged frontend and backend images only when explicitly run on `samhi-frontend-docker`. It has not been triggered by this integration. No server, cloud account or runtime deployment target has been invented.
 
-Authentication and several management APIs are missing. See `docs/API-REQUIREMENTS.md`; healthy containers do not imply those unavailable features are implemented.
+Dashboard and several resource-management APIs are still missing. See `docs/API-REQUIREMENTS.md`; healthy containers do not imply those unavailable features are implemented.

@@ -74,7 +74,7 @@ export function HomePage() {
             SECTION 1 — HERO SECTION
             ========================================================================= */}
         <section className="landing-hero landing-width" id="hero">
-          <p className="integration-preview-notice">Interactive product preview. All example incidents, stock levels and teams below are illustrative scenarios, not live operational records. Sign-in and additional coordination services are awaiting connection.</p>
+          <p className="integration-preview-notice">Interactive product preview. Example incidents, stock levels and teams are illustrative, not live operational records. Sign-in uses accounts issued by your ERCS administrator; additional coordination services are still being connected.</p>
           <div className="hero-editorial">
             <div>
               <span className="hero-kicker">
@@ -304,16 +304,17 @@ export function HomePage() {
               </h2>
               <p>
                 Emergency coordination brings high-stress cross-functional teams
-                together. The access design calls for
-                invitation-only onboarding, cryptographic session cookies, and
-                strict backend permission enforcement. These access services are awaiting backend integration.
+                together. ERCS sign-in uses invitation-only onboarding,
+                PostgreSQL-backed accounts, protected session cookies, and
+                server-side account permissions. Operational API permissions
+                are still being completed.
               </p>
               <ul className="security-guarantees-list">
                 {[
-                  "Administrator-issued invitation tokens (no public signup tampering)",
-                  "Planned server-enforced role permissions",
-                  "Planned password protection and session management",
-                  "Planned audit history for operational decisions",
+                  "Administrator-issued, expiring invitation tokens",
+                  "Server-enforced account and invitation permissions",
+                  "Salted password hashes and revocable sessions",
+                  "Operational audit history is still in development",
                 ].map((item) => (
                   <li key={item}>
                     <CheckCircle2 size={19} className="security-check-icon" />
@@ -388,7 +389,7 @@ export function HomePage() {
                 Activate an authorized account <ArrowRight size={15} />
               </Link>
               <span className="demo-credentials-callout">
-                Account access requires the sign-in service
+                Sign in with an administrator-issued account
               </span>
             </div>
           </div>
