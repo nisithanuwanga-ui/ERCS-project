@@ -39,3 +39,7 @@ Exact remaining API dependencies are in [API-REQUIREMENTS.md](API-REQUIREMENTS.m
 The backend hash snapshot is enforced in CI only for the frontend contribution branch. It does not prevent the backend teammate from making legitimate changes on other branches after handoff.
 
 Local backend verification uses the original exact-byte SHA-256 hashes. CI uses the additional canonical LF hashes to account for normal Windows/Linux Git checkout line endings; those hashes were also checked against all nine unchanged original Git blobs.
+
+## Follow-up backend fixes
+
+On 17 November 2026, the backend gained structured JSON errors for unmatched API paths and request parsing failures, credentialed CORS for its configured frontend origin, and a real incident summary endpoint based on stored incident data. The follow-up also added PostgreSQL-backed login, account activation, sessions, profile changes, administrator invitations, bcrypt compatibility for existing accounts, and scrypt hashing for new passwords. The auth migration targets the existing UUID-based `users` table and adds auth support tables. It was applied to the configured database without changing existing account rows. Existing accounts can now sign in through the auth API. The API maps the stored `responder` role to the frontend `field_officer` role. In a database with no administrator, an active account can be promoted explicitly before using administrator-only invitation features. The integrity snapshot now covers 13 backend source/configuration files.

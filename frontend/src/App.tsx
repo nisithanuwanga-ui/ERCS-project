@@ -71,6 +71,11 @@ const ShortagesPage = lazy(() =>
     default: m.ShortagesPage,
   })),
 );
+const UserManagementPage = lazy(() =>
+  import("./features/UserManagement").then((m) => ({
+    default: m.UserManagementPage,
+  })),
+);
 const LoginPage = lazy(() =>
   import("./pages/LoginPage").then((m) => ({ default: m.LoginPage })),
 );
@@ -101,24 +106,28 @@ function App() {
                       <Route
                         path={config.path}
                         element={
-                          Workspace ? (
+                          config.key === "users" ? (
+                            <UserManagementPage />
+                          ) : Workspace ? (
                             <Workspace />
                           ) : (
                             <RecordList config={config} />
                           )
                         }
                       />
-                      {config.createPermission && (
+                      {config.key !== "users" && config.createPermission && (
                         <Route
                           path={`${config.path}/new`}
                           element={<RecordEditor config={config} />}
                         />
                       )}
-                      <Route
-                        path={`${config.path}/:id`}
-                        element={<RecordDetails config={config} />}
-                      />
-                      {config.editPermission && (
+                      {config.key !== "users" && (
+                        <Route
+                          path={`${config.path}/:id`}
+                          element={<RecordDetails config={config} />}
+                        />
+                      )}
+                      {config.key !== "users" && config.editPermission && (
                         <Route
                           path={`${config.path}/:id/edit`}
                           element={<RecordEditor config={config} edit />}

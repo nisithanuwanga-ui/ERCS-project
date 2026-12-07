@@ -31,7 +31,7 @@ function errorFor(res: Response, body: Body, method: string, url: string) {
   const missing = res.status === 404 && !body.message && !body.error;
   return new ApiError(res.status,
     body.error?.message ?? body.message ?? body.errors?.join(" ") ??
-      (missing ? "This service is not available yet. Please contact your ERCS administrator." : "The server could not complete this request."),
+      (missing ? "ERCS could not find this API endpoint. Ask your administrator to verify the API deployment and routing." : "The server could not complete this request."),
     retryDelay(res, body.error?.retryAfterSeconds), method + " " + url);
 }
 let csrf = "";
@@ -50,15 +50,11 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
   if (options.body) headers.set("Content-Type", "application/json");
   const parsed = new URL(path, "http://ercs.internal");
   const incidentRoute = /^\/incidents(?:\/[1-9]\d*)?$/.test(parsed.pathname);
-  // Only the teammate's current incident routes omit session/CSRF middleware.
-  if (!["GET", "HEAD"].includes(method) && !incidentRoute) headers.set("X-CSRF-Token", await token());
+  if (!["GET", "HEAD"].includes(method)) headers.set("X-CSRF-Token", await token());
   const { res, body } = await request("/api" + path, { ...options, method, headers });
   if (!res.ok) {
     if (res.status === 403 && body.error?.code === "CSRF") csrf = "";
     if (res.status === 401 && !path.startsWith("/auth/")) window.dispatchEvent(new Event("ercs:expired"));
-    if (parsed.pathname === "/incidents/summary" && res.status === 400) {
-      throw new ApiError(res.status, "Incident summary data is not available from the server yet.", undefined, "GET /api" + parsed.pathname);
-    }
     throw errorFor(res, body, method, "/api" + path);
   }
   if (res.status === 204) return undefined as T;

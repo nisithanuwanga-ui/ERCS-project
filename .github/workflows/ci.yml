@@ -42,7 +42,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
-      - name: Verify frontend contribution preserves backend
+      - name: Verify backend integrity snapshot
         if: github.head_ref == 'samhi-frontend-docker' || github.ref_name == 'samhi-frontend-docker'
         run: node ../scripts/verify-backend.mjs --portable
   containers:
@@ -63,6 +63,17 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: Generate disposable database password
         run: echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+      - name: Generate disposable authentication credentials
+        run: |
+          password="$(node -e "console.log('A' + require('node:crypto').randomBytes(40).toString('base64url') + 'a7')")"
+          {
+            echo "INITIAL_ADMIN_EMAIL=ci-admin@ercs.test"
+            echo "INITIAL_ADMIN_NAME=CI ERCS Administrator"
+            echo "INITIAL_ADMIN_ORGANIZATION=CI Emergency Services"
+            echo "INITIAL_ADMIN_PASSWORD=$password"
+            echo "ERCS_SMOKE_EMAIL=ci-admin@ercs.test"
+            echo "ERCS_SMOKE_PASSWORD=$password"
+          } >> "$GITHUB_ENV"
       - run: docker compose config --quiet
       - run: docker compose up --build -d
       - name: Wait for actual PostgreSQL health
@@ -73,6 +84,17 @@ jobs:
           done
           docker compose logs --no-color
           exit 1
+      - name: Create a disposable administrator
+        run: >-
+          docker compose exec
+          -e INITIAL_ADMIN_EMAIL="$INITIAL_ADMIN_EMAIL"
+          -e INITIAL_ADMIN_NAME="$INITIAL_ADMIN_NAME"
+          -e INITIAL_ADMIN_ORGANIZATION="$INITIAL_ADMIN_ORGANIZATION"
+          -e INITIAL_ADMIN_PASSWORD="$INITIAL_ADMIN_PASSWORD"
+          backend npm run auth:create-admin --
+          --email "$INITIAL_ADMIN_EMAIL"
+          --name "$INITIAL_ADMIN_NAME"
+          --organization "$INITIAL_ADMIN_ORGANIZATION"
       - run: node scripts/smoke-incidents.mjs
       - run: npm --prefix frontend ci
       - name: Install browser
