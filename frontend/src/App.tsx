@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { AuthProvider } from "./app/Auth";
 import { ErrorBoundary, ErrorPage, Loading } from "./components/ui";
 import { HomePage } from "./pages/HomePage";
@@ -81,6 +81,10 @@ const LoginPage = lazy(() =>
 );
 
 function App() {
+  useEffect(() => {
+    const theme = localStorage.getItem("ercs-theme") === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+  }, []);
   return (
     <ErrorBoundary>
       <BrowserRouter>

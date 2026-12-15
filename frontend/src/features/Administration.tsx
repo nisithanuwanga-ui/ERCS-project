@@ -343,6 +343,7 @@ export function SettingsPage() {
   const result = useApi<{ data: RecordData[] }>("/reference-data");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+  const [darkTheme, setDarkTheme] = useState(() => localStorage.getItem("ercs-theme") === "dark");
   if (!user || !can(user.role, "settings.manage"))
     return <Navigate to="/403" />;
   async function add(e: FormEvent<HTMLFormElement>) {
@@ -384,6 +385,15 @@ export function SettingsPage() {
       <PageTitle title="System settings">
         Manage the reference values that keep your operations consistent.
       </PageTitle>
+      <section className="panel panel-padding theme-setting">
+        <h2>Appearance</h2>
+        <label><input type="checkbox" checked={darkTheme} onChange={(event) => {
+          const enabled = event.target.checked;
+          setDarkTheme(enabled);
+          localStorage.setItem("ercs-theme", enabled ? "dark" : "light");
+          document.documentElement.dataset.theme = enabled ? "dark" : "light";
+        }} /> Use dark theme</label>
+      </section>
       {error && <Message>{error}</Message>}
       <form className="panel editor-form" onSubmit={add}>
         <h2>Add reference value</h2>
